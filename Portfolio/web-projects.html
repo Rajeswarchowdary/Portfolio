@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB PROJECT </title>
+    <link rel="icon" href="tittlelogo1.png" type="image/png" sizes="16x16">
+
+    <style>
+        body {
+            background-color: black;
+        }
+        
+        .webdiv {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            justify-items: center;
+            margin-top: 30px;
+        }
+        
+        .webdiv .project-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .webdiv .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .webdiv .project-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .webdiv .project-card h1 {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: white;
+        }
+        
+        .webdiv .project-card button {
+            background-color: #00bcd4 !important;
+            color: #fff !important;
+            border: none;
+            padding: 10px 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .webdiv .project-card button:hover {
+            background-color: #0097a7;
+        }
+        /* Responsive for smaller screens */
+        
+        @media (max-width: 600px) {
+            .webdiv {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .webdiv .project-card img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Web</h1>
+    <div class="Webproject">
+        <div class="webdiv" id="webdiv"></div>
+    </div>
+
+
+    <script>
+        const webproject = [{
+            img: "https://cdn.dribbble.com/userupload/21906879/file/original-71076c5a198a089fa7321c85cd152502.jpg",
+            title: "Travel Explorer Website",
+            link: "https://yatrasphere.netlify.app/"
+        }, {
+            img: "https://store-images.s-microsoft.com/image/apps.16894.c02476d2-2378-4f60-8290-b6d4b3842643.79a2ef6a-4775-4c79-8d93-9caf077660eb.1bbd88a4-0a17-4750-91a0-cd7d98f58e9d",
+            title: "Weather Forecast",
+            link: ""
+        }];
+
+        const webdiv = document.getElementById("webdiv");
+
+        webproject.forEach(el => {
+            const container = document.createElement('div');
+            container.classList.add('project-card');
+            container.innerHTML = `
+                <img src='${el.img}' alt='${el.title}'>
+                <h1>${el.title}</h1>
+            `;
+            const button = document.createElement('button');
+            button.textContent = "View Project";
+            if (el.link) {
+                button.addEventListener('click', () => {
+                    window.location.href = el.link;
+                });
+            } else {
+                button.disabled = true;
+            }
+
+            container.appendChild(button);
+            webdiv.appendChild(container);
+        });
+    </script>
+</body>
+
+</html>
